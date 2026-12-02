@@ -4,3 +4,4 @@ docs/
 .git
 make/common/config/
 harbor-offline-installer-*.tgz
+src/portal/app-swagger-ui/node_modules
