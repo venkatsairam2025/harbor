@@ -6,6 +6,10 @@ ARG git_commit=unknown
 
 FROM ${build_image} AS build
 
+WORKDIR /harbor/src
+COPY src/go.mod src/go.sum ./
+RUN go mod download
+
 ARG harbor_version
 ARG git_commit
 ARG TARGETARCH=amd64

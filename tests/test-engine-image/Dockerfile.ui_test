@@ -14,8 +14,6 @@ RUN apt-get install libseccomp2
 RUN wget  --no-check-certificate -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add -
 RUN sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list'
 
-COPY --from=tool_builder /tool/tools.tar.gz /usr/local/bin
-
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     openjdk-8-jdk \
@@ -54,6 +52,8 @@ RUN pwd && ls && \
     DOCKER_VERSION=27.1.1 && wget https://download.docker.com/linux/static/stable/x86_64/docker-$DOCKER_VERSION.tgz && \
     tar --strip-components=1 -xvzf docker-$DOCKER_VERSION.tgz -C /usr/bin &&  \
     rm docker-$DOCKER_VERSION.tgz
+
+COPY --from=tool_builder /tool/tools.tar.gz /usr/local/bin
 
 COPY containerd_config.toml /etc/containerd/config.toml
 COPY busybox.tar /

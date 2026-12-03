@@ -2,12 +2,12 @@ FROM node:22.22.3 as builder
 
 WORKDIR /build_dir
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python-yaml
 COPY src/portal /build_dir
 COPY api/v2.0/swagger.yaml /build_dir/swagger.yaml
 
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends python-yaml
 RUN npm install --unsafe-perm
 RUN npm run postinstall
 RUN npm run generate-build-timestamp

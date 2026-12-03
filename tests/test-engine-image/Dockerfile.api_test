@@ -7,8 +7,6 @@ ENV COSIGN_EXPERIMENTAL=1
 ENV COSIGN_OCI_EXPERIMENTAL=1
 ENV NOTATION_EXPERIMENTAL=1
 
-COPY --from=tool_builder /tool/tools.tar.gz /usr/local/bin
-
 RUN tdnf update -y && tdnf install -y \
     wget \
     git \
@@ -35,6 +33,8 @@ RUN pwd && ls && \
     DOCKER_VERSION=20.10.3 && wget https://download.docker.com/linux/static/stable/x86_64/docker-$DOCKER_VERSION.tgz && \
     tar --strip-components=1 -xvzf docker-$DOCKER_VERSION.tgz -C /usr/bin &&  \
     rm docker-$DOCKER_VERSION.tgz
+
+COPY --from=tool_builder /tool/tools.tar.gz /usr/local/bin
 
 COPY containerd_config.toml /etc/containerd/config.toml
 COPY busybox.tar /

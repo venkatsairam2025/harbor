@@ -15,11 +15,11 @@ RUN tdnf install -y valkey && tdnf clean all
 
 # ---- arm64: build from source (Photon OS has no valkey package for aarch64) ----
 FROM goharbor/photon:5.0 AS arm64-builder
-ARG VALKEY_VERSION
-ARG VALKEY_SHA256
 RUN tdnf install -y gcc make coreutils gawk glibc-devel linux-api-headers \
     binutils tar gzip ca-certificates curl openssl-devel >> /dev/null \
     && tdnf clean all
+ARG VALKEY_VERSION
+ARG VALKEY_SHA256
 WORKDIR /tmp
 RUN curl -fsSL -o valkey.tar.gz \
     "https://github.com/valkey-io/valkey/archive/refs/tags/${VALKEY_VERSION}.tar.gz" \
